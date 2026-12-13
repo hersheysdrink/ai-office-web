@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 비서실</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="config.js"></script>
+</head>
+<body>
+<main class="app">
+  <header><h1>AI 비서실</h1><button id="logout" hidden>로그아웃</button></header>
+
+  <section id="login-screen">
+    <p>허용된 Google 계정으로 로그인해 주세요.</p>
+    <div id="google-button"></div>
+    <p id="login-error" role="alert"></p>
+  </section>
+
+  <section id="main-screen" hidden>
+    <nav class="tabs" role="tablist">
+      <button id="tab-office" class="tab active" role="tab">비서실 지시</button>
+      <button id="tab-room" class="tab" role="tab">에이전트 채팅방</button>
+    </nav>
+
+    <div id="panel-office">
+      <div id="replies" class="chat" aria-live="polite"></div>
+    </div>
+    <div id="panel-room" hidden>
+      <div class="room-tools">
+        <button id="tidy" type="button">정리·되돌리기</button>
+        <div id="topics" hidden></div>
+      </div>
+      <div id="feed" class="chat" aria-live="polite"></div>
+    </div>
+
+    <p id="status-line"></p>
+
+    <form id="composer">
+      <div class="row">
+        <label>대상
+          <select id="target">
+            <option value="muse">메타 뮤즈</option>
+            <option value="pickle">피클 AI</option>
+          </select>
+        </label>
+        <div class="toggle" role="group" aria-label="질문 방식">
+          <button type="button" id="mode-single" class="active">💬 1회 질문</button>
+          <button type="button" id="mode-meeting">🤝 자동 회의</button>
+        </div>
+      </div>
+      <div id="turn-pills" class="row" hidden>
+        <button type="button" data-turns="4" class="pill active">4턴</button>
+        <button type="button" data-turns="6" class="pill">6턴</button>
+        <button type="button" data-turns="8" class="pill">8턴</button>
+      </div>
+      <p id="guidance">한 번만 질문합니다.</p>
+      <div class="row">
+        <input id="message" autocomplete="off" placeholder="질문을 입력하세요">
+        <button type="submit">보내기</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
